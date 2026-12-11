@@ -29,3 +29,23 @@ Test with valid data:
 node -e "const E=require('./models/Expense'); const ok=new E({title:'Lunch',amount:150,category:'Food'}); console.log(ok.validateSync(), ok.date);"
 ```
 Output: `undefined 2026-12-11T03:19:30.107Z`
+
+
+## Task 2: Express server and MongoDB connection
+
+Prompt I gave Code0:
+In the server folder, set up an Express app. Create config/db.js that connects to MongoDB using Mongoose and the MONGO_URI from .env (log success, and exit with an error message if the connection fails). Create server.js that loads dotenv, enables cors and express.json(), connects to the database, adds a GET /api/health route returning { status: "ok" }, and listens on PORT. Add start and dev scripts to package.json. Show me the plan first.
+
+What Code0 did:
+Showed a plan first, then created server/server.js and server/config/db.js and added the scripts after I approved.
+
+What I checked myself:
+- Confirmed in the plan that dotenv loads first and the connection string comes from process.env, not from the code.
+- Confirmed server.js exports the app and only starts when run directly (require.main === module), which will let me test routes without a database connection.
+- Ran npm run dev: MongoDB connected and the server started on port 5000.
+- Opened /api/health in the browser and got {"status":"ok"}.
+- Changed the password in .env on purpose and confirmed the connection error appears and the process exits.
+- Code0's error message was generic, so I changed it to include error.message to make connection problems easier to diagnose.
+
+Outcome:
+Working Express server connected to MongoDB Atlas with a health endpoint.git commit -m "Add Task 2 notes"
