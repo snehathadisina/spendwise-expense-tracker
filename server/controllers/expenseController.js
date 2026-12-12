@@ -28,6 +28,21 @@ function parseDate(value, field, endOfDay = false) {
   return date;
 }
 
+function getDateFilter(query) {
+  const date = {};
+  if (query.startDate !== undefined) {
+    date.$gte = parseDate(query.startDate, 'startDate');
+  }
+  if (query.endDate !== undefined) {
+    date.$lte = parseDate(query.endDate, 'endDate', true);
+  }
+  if (date.$gte && date.$lte && date.$gte > date.$lte) {
+    throw badRequest('startDate must be on or before endDate');
+  }
+
+  return Object.keys(date).length > 0 ? date : undefined;
+}
+
 async function createExpense(req, res, next) {
   try {
     const expense = await Expense.create(req.body);
@@ -48,22 +63,73 @@ async function getExpenses(req, res, next) {
       filter.category = req.query.category;
     }
 
-    const date = {};
-    if (req.query.startDate !== undefined) {
-      date.$gte = parseDate(req.query.startDate, 'startDate');
-    }
-    if (req.query.endDate !== undefined) {
-      date.$lte = parseDate(req.query.endDate, 'endDate', true);
-    }
-    if (date.$gte && date.$lte && date.$gte > date.$lte) {
-      throw badRequest('startDate must be on or before endDate');
-    }
-    if (Object.keys(date).length > 0) {
-      filter.date = date;
+    const dateFilter = getDateFilter(req.query);
+    if (dateFilter) {
+      filter.date = dateFilter;
     }
 
     const expenses = await Expense.find(filter).sort({ date: -1 });
     res.json(expenses);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function getExpenseSummary(req, res, next) {
+  try {
+    const dateFilter = getDateFilter(req.query);
+    const pipeline = [];
+
+    if (dateFilter) {
+      pipeline.push({ $match: { date: dateFilter } });
+    }
+
+    pipeline.push(
+      {
+        $facet: {
+          overall: [
+            {
+              $group: {
+                _id: null,
+                total: { $sum: '$amount' },
+                count: { $sum: 1 },
+              },
+            },
+          ],
+          byCategory: [
+            {
+              $group: {
+                _id: '$category',
+                total: { $sum: '$amount' },
+                count: { $sum: 1 },
+              },
+            },
+            { $sort: { total: -1, _id: 1 } },
+          ],
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          total: { $ifNull: [{ $arrayElemAt: ['$overall.total', 0] }, 0] },
+          count: { $ifNull: [{ $arrayElemAt: ['$overall.count', 0] }, 0] },
+          byCategory: {
+            $map: {
+              input: '$byCategory',
+              as: 'categorySummary',
+              in: {
+                category: '$$categorySummary._id',
+                total: '$$categorySummary.total',
+                count: '$$categorySummary.count',
+              },
+            },
+          },
+        },
+      }
+    );
+
+    const [summary] = await Expense.aggregate(pipeline);
+    res.json(summary || { total: 0, count: 0, byCategory: [] });
   } catch (error) {
     next(error);
   }
@@ -102,6 +168,7 @@ async function deleteExpense(req, res, next) {
 module.exports = {
   createExpense,
   getExpenses,
+  getExpenseSummary,
   updateExpense,
   deleteExpense,
 };

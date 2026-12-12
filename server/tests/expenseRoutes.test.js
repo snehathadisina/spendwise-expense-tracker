@@ -1,6 +1,7 @@
 jest.mock('../models/Expense', () => ({
   create: jest.fn(),
   find: jest.fn(),
+  aggregate: jest.fn(),
   findByIdAndUpdate: jest.fn(),
   findByIdAndDelete: jest.fn(),
 }));
@@ -67,6 +68,65 @@ describe('expense routes', () => {
     expect(response.status).toBe(400);
     expect(response.body.message).toBe('Invalid startDate');
     expect(Expense.find).not.toHaveBeenCalled();
+  });
+
+  test('returns an aggregated summary with category totals sorted descending', async () => {
+    const summary = {
+      total: 40,
+      count: 3,
+      byCategory: [
+        { category: 'Food', total: 30, count: 2 },
+        { category: 'Bills', total: 10, count: 1 },
+      ],
+    };
+    Expense.aggregate.mockResolvedValue([summary]);
+
+    const response = await request(app).get('/api/expenses/summary').query({
+      startDate: '2025-01-02',
+      endDate: '2025-01-03',
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(summary);
+    expect(Expense.aggregate).toHaveBeenCalledWith([
+      {
+        $match: {
+          date: {
+            $gte: new Date('2025-01-02T00:00:00.000Z'),
+            $lte: new Date('2025-01-03T23:59:59.999Z'),
+          },
+        },
+      },
+      expect.objectContaining({
+        $facet: expect.objectContaining({
+          byCategory: expect.arrayContaining([
+            expect.objectContaining({ $sort: { total: -1, _id: 1 } }),
+          ]),
+        }),
+      }),
+      expect.objectContaining({ $project: expect.any(Object) }),
+    ]);
+  });
+
+  test('returns a zero summary when there are no matching expenses', async () => {
+    Expense.aggregate.mockResolvedValue([{ total: 0, count: 0, byCategory: [] }]);
+
+    const response = await request(app).get('/api/expenses/summary');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ total: 0, count: 0, byCategory: [] });
+    expect(Expense.aggregate).toHaveBeenCalledWith([
+      expect.objectContaining({ $facet: expect.any(Object) }),
+      expect.objectContaining({ $project: expect.any(Object) }),
+    ]);
+  });
+
+  test('rejects invalid summary date filters', async () => {
+    const response = await request(app).get('/api/expenses/summary').query({ endDate: 'invalid' });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe('Invalid endDate');
+    expect(Expense.aggregate).not.toHaveBeenCalled();
   });
 
   test('updates an expense', async () => {

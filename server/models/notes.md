@@ -72,3 +72,23 @@ Working, validated CRUD API with filtering and error handling.
 
 Known limitation:
 The end-of-day date filter uses UTC, so an expense late at night in India can fall on the neighbouring day. There is also no authentication.
+
+## Task 4: Expense summary endpoint (MongoDB aggregation)
+
+Prompt I gave Code0:
+In the server folder, add GET /api/expenses/summary using a MongoDB aggregation on the Expense model. It should accept optional startDate and endDate query filters (same format and validation as the list endpoint) and return { total, count, byCategory: [{ category, total, count }] }, with byCategory sorted by total descending. Add the controller function and route, and add Jest tests that mock the model (including aggregate). Show me the plan first.
+
+What Code0 did:
+Showed a plan first, then added GET /api/expenses/summary with an aggregation pipeline ($match, $group, $sort), the controller function, the route, and Jest tests with a mocked model.
+
+What I checked myself:
+- Confirmed the route is registered before /:id.
+- Asked Code0 to explain each aggregation stage and can now explain: $match filters by date, $group sums amounts per category and counts them, $sort orders by total descending.
+- Confirmed an empty result returns total 0 and an empty byCategory array instead of an error.
+- Confirmed the date validation reuses the same parseDate helper as the list endpoint.
+- Created 5 test expenses, calculated the totals by hand (total 1940; Bills 900, Food 400, Entertainment 300, Transport 40), and the API response matched exactly.
+- Tested startDate/endDate filters and invalid dates (400).
+
+
+Outcome:
+Working summary endpoint, verified against manual calculation. It will power the summary card in the frontend.
