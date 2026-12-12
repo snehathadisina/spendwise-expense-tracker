@@ -1,5 +1,5 @@
 function formatAmount(amount) {
-  return Number(amount || 0).toLocaleString(undefined, {
+  return Number(amount || 0).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -49,7 +49,7 @@ function ExpenseList({ expenses, onEdit, onDelete, deletingId }) {
                   </td>
                   <td><span className="category-pill">{expense.category}</span></td>
                   <td className="date-cell">{formatDate(expense.date)}</td>
-                  <td className="amount-cell">${formatAmount(expense.amount)}</td>
+                  <td className="amount-cell">₹{formatAmount(expense.amount)}</td>
                   <td>
                     <div className="row-actions">
                       <button className="icon-button" type="button" onClick={() => onEdit(expense)} aria-label={`Edit ${expense.title}`}>

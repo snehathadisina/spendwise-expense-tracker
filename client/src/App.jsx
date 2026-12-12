@@ -114,22 +114,18 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Ledger home">
-          <span className="brand-mark" aria-hidden="true">L</span>
-          <span>ledger<span className="brand-period">.</span></span>
+        <a className="brand" href="/" aria-label="SpendWise home">
+          <span className="brand-mark" aria-hidden="true">S</span>
+          <span>SpendWise<span className="brand-period">.</span></span>
         </a>
-        <span className="topbar-caption">PERSONAL FINANCE</span>
+        <span className="topbar-caption">EXPENSE MANAGER</span>
       </header>
 
       <section className="page-intro">
         <div>
-          <p className="eyebrow">YOUR MONEY, IN FOCUS</p>
+          <p className="eyebrow">TRACK. ANALYSE. SAVE.</p>
           <h1>Expense tracker</h1>
-          <p className="intro-copy">A clear view of where your money goes.</p>
-        </div>
-        <div className="intro-date">
-          <span className="status-dot" />
-          <span>Tracking your expenses</span>
+          <p className="intro-copy">Record your spending and see which categories take most of your money.</p>
         </div>
       </section>
 
@@ -181,9 +177,7 @@ function App() {
         </section>
       </div>
 
-      <footer className="footer">
-        <span>Small steps make a big difference.</span>
-      </footer>
+
       {expenseToDelete && (
         <ConfirmDialog
           expenseTitle={expenseToDelete.title}

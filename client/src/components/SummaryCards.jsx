@@ -1,5 +1,5 @@
 function formatAmount(amount) {
-  return Number(amount || 0).toLocaleString(undefined, {
+  return Number(amount || 0).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -12,7 +12,7 @@ function SummaryCards({ summary }) {
     <section className="summary-section" aria-label="Expense summary">
       <div className="summary-card summary-total">
         <span className="summary-label">Total spent</span>
-        <strong>${formatAmount(summary?.total)}</strong>
+        <strong>₹{formatAmount(summary?.total)}</strong>
         <span className="summary-footnote">Across selected dates</span>
       </div>
       <div className="summary-card">
@@ -29,7 +29,7 @@ function SummaryCards({ summary }) {
             {categories.slice(0, 3).map((item) => (
               <li key={item.category || 'uncategorized'}>
                 <span>{item.category || 'Uncategorized'}</span>
-                <strong>${formatAmount(item.total)}</strong>
+                <strong>₹{formatAmount(item.total)}</strong>
               </li>
             ))}
           </ul>

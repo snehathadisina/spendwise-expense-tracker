@@ -92,3 +92,48 @@ What I checked myself:
 
 Outcome:
 Working summary endpoint, verified against manual calculation. It will power the summary card in the frontend.
+
+
+## Task 5: React frontend
+
+Prompt I gave Code0:
+In the client folder (Vite + React), build the expense tracker UI that talks to the API at http://localhost:5000/api. Put the API base URL in client/.env as VITE_API_URL and add client/.env.example. Create src/api/expenseApi.js with axios functions for list (with category/startDate/endDate params), create, update, delete and summary. Create components: ExpenseForm (add and edit, with client-side validation matching the backend), ExpenseList, ExpenseFilters and SummaryCards. Manage state in App.jsx, refresh the list and summary after every create/update/delete, and show loading, error and empty states. Keep the styling simple in plain CSS. Show me the plan first.
+
+What Code0 did:
+Showed a plan first and I approved it. It then created the API file, the four components, App.jsx and App.css. It asked for permission before writing each file and before running npm run lint and npm run build.
+
+What I checked myself:
+- Read App.jsx and can explain it: loadData fetches the list and the summary together with Promise.all, a useEffect reloads the data whenever the filters change, and handleSave creates or updates depending on whether an expense is being edited.
+- Confirmed the API URL comes from VITE_API_URL and that all API calls are in one file (expenseApi.js).
+- Confirmed client/.env is ignored by Git and only client/.env.example is committed.
+- Ran the app with the backend and tested in the browser: adding an expense, the list, the summary cards, and delete (with a confirmation).
+- Ran npm run lint and npm run build in the client folder. (only if you did it)
+- Stopped the backend and reloaded the page. The UI showed an error banner with "Try again" and not a blank screen, and the data came back after restarting the server. (only if you did it)
+
+What I found and fixed:
+- Found that when any API request failed, the whole expense list disappeared and only the error banner was left, even though the data was still safe. I changed the condition so the list stays visible when there is data. (only if you made this change)
+- After saving a new expense the form kept the old values. I added a formVersion state that changes after each successful save, so the form resets. (only if you made this change)
+
+Outcome:
+Working React frontend connected to the Express API: add, edit, delete, filter and summary. It shows loading, empty and error states.
+
+Known limitations:
+- No user login, so all expenses are shared.
+- The date filter uses UTC, so a late-night expense in India can land on the neighbouring day.
+- If filters are changed quickly, an older request can finish after a newer one and briefly show stale results.
+
+
+## Task 6: Custom delete confirmation dialog
+
+Prompt I gave Code0:
+In the client, replace window.confirm in handleDelete in App.jsx with a custom confirmation modal component ConfirmDialog (title "Delete expense?", the expense title in the message, Cancel and Delete buttons, closes on Escape and on clicking the backdrop). Track expenseToDelete in App.jsx state, and only call the delete API when the user clicks Delete. Style it in plain CSS to match the existing design. Show me the plan first.
+
+What Code0 did:
+Showed a plan first, then created a ConfirmDialog component, wired it into App.jsx and added styles.
+
+What I checked myself:
+- Confirmed window.confirm no longer appears anywhere in the code.
+- Tested Cancel (nothing is deleted), Escape, clicking the backdrop, and Delete (the expense is removed and the summary updates).
+
+Outcome:
+A styled confirmation dialog replaces the browser popup.

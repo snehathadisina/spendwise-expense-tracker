@@ -91,7 +91,7 @@ function ExpenseForm({ expense, onSave, onCancel, saving }) {
         <label className="field">
           <span>Amount</span>
           <div className="amount-input">
-            <span aria-hidden="true">$</span>
+            <span aria-hidden="true">₹</span>
             <input
               name="amount"
               type="number"
