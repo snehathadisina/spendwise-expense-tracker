@@ -49,3 +49,26 @@ What I checked myself:
 
 Outcome:
 Working Express server connected to MongoDB Atlas with a health endpoint.git commit -m "Add Task 2 notes"
+
+
+## Task 3: Expense CRUD API
+
+Prompt I gave Code0:
+In the server folder, build the expense API using the existing models/Expense.js. Create controllers/expenseController.js with: createExpense, getExpenses (support optional category, startDate, endDate query filters, newest first), updateExpense, deleteExpense. Create routes/expenseRoutes.js for POST/GET /api/expenses and PUT/DELETE /api/expenses/:id, and register it in server.js. Return 201 on create, 400 with the validation messages for invalid input, 404 when an expense isn't found, and handle an invalid ID format. Add a 404 handler for unknown routes and a central error-handling middleware in middleware/errorHandler.js. Show me the plan first.
+
+What Code0 did:
+Showed a plan first, then created the controller, routes, error handler, 404 handler and Jest/Supertest tests.
+
+What I checked myself:
+- Confirmed updateExpense uses runValidators: true, so updates can't bypass the model rules.
+- Tested all endpoints by hand in Thunder Client against the real database: create (201), bad input (400), list, category filter, update, bad update (400), invalid ID (400), unknown ID (404), delete.
+- Confirmed the data appears in MongoDB Atlas.
+- Found that every CastError returned "Invalid expense ID", even when the real problem was a wrong value type like amount: "abc". I changed the error handler to name the field.
+- Added console.error for 500 errors so they show in the terminal.
+- Code0's tests mock the model, so they don't check the real database. I covered that with manual tests.
+
+Outcome:
+Working, validated CRUD API with filtering and error handling.
+
+Known limitation:
+The end-of-day date filter uses UTC, so an expense late at night in India can fall on the neighbouring day. There is also no authentication.
