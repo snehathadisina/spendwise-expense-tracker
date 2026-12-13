@@ -29,7 +29,7 @@
   height: 30px;
   place-items: center;
   border-radius: 9px;
-  color: white;
+  color: var(--on-accent);
   background: var(--accent);
   font-size: 15px;
 }
@@ -85,8 +85,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #42a982;
-  box-shadow: 0 0 0 4px #42a9821c;
+  background: var(--success);
+  box-shadow: 0 0 0 4px var(--success-glow);
 }
 
 .summary-section {
@@ -112,7 +112,7 @@
 }
 
 .summary-total {
-  color: white;
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -125,7 +125,8 @@
 
 .summary-total .summary-label,
 .summary-total .summary-footnote {
-  color: #ffffffc7;
+  color: var(--on-accent);
+  opacity: 0.78;
 }
 
 .summary-card > strong {
@@ -137,7 +138,7 @@
 }
 
 .summary-total > strong {
-  color: white;
+  color: var(--on-accent);
 }
 
 .summary-footnote {
@@ -414,10 +415,10 @@
   gap: 12px;
   margin-top: 13px;
   padding: 10px 12px;
-  border: 1px solid #e8b6b6;
+  border: 1px solid var(--danger-border);
   border-radius: 7px;
   color: var(--danger);
-  background: #fff7f7;
+  background: var(--danger-surface);
   font-size: 12px;
 }
 
@@ -501,21 +502,20 @@
 }
 
 .expense-note {
-  max-width: 190px;
+  max-width: 260px;
   margin-top: 3px;
-  overflow: hidden;
   color: var(--muted);
   font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .category-pill {
   display: inline-block;
   padding: 4px 8px;
   border-radius: 20px;
-  color: #4a4980;
-  background: #efeffb;
+  color: var(--accent);
+  background: var(--category-surface);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -597,7 +597,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(28 27 42 / 45%);
+  background: var(--overlay);
   animation: backdrop-appear 120ms ease-out;
 }
 
@@ -608,7 +608,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 22px 65px rgb(22 21 41 / 20%);
+  box-shadow: 0 22px 65px var(--dialog-shadow);
   animation: dialog-appear 150ms ease-out;
 }
 
@@ -619,7 +619,7 @@
   place-items: center;
   border-radius: 11px;
   color: var(--danger);
-  background: #faeeee;
+  background: var(--danger-surface);
   font-size: 19px;
   font-weight: 750;
 }
@@ -662,12 +662,12 @@
 }
 
 .dialog-delete {
-  color: white;
+  color: var(--on-danger);
   background: var(--danger);
 }
 
 .dialog-delete:hover:not(:disabled) {
-  background: #a63d3d;
+  background: var(--danger-hover);
 }
 
 .dialog-delete:disabled {

@@ -137,3 +137,25 @@ What I checked myself:
 
 Outcome:
 A styled confirmation dialog replaces the browser popup.
+
+
+## Task 7: Dark theme
+
+Prompt I gave Code0:
+Restyle the client UI as a professional dark theme. Define all colors as CSS variables in client/src/index.css (near-black background, slightly lighter card surfaces, subtle borders, light text, muted gray secondary text, one indigo or violet accent, a red for errors and delete). Update any hard-coded light colors in App.css (error banner, category pills, status dot, hover states) to use the variables. Set color-scheme: dark so date pickers and scrollbars are dark. Make sure inputs, selects, the table, the summary cards and the delete dialog all have enough contrast. Don't change any component logic or the layout. Show me the plan first.
+
+What Code0 did:
+Showed a plan first. It limited changes to index.css and App.css, and the only commands it could run were npm run build and npm run lint. After I approved it, it defined the dark color variables and updated the hard-coded light colors.
+
+What I checked myself:
+- Confirmed in the plan and in Source Control that only the two CSS files changed and no .jsx logic was touched.
+- Checked the cards, form, filters, table, category pills, error banner and delete dialog for readability and contrast.
+- Re-tested add, edit, delete and filters after the change.
+- Ran npm run build and npm run lint.
+
+What I changed by hand:
+- Long notes were cut off with "..." in the list, so I changed the .expense-note style to let the full note wrap.
+- Removed the Vite devtools overlay from the dev page and from vite.config.js so it doesn't appear in screenshots.
+
+Outcome:
+A professional dark UI with no behavior changes.
