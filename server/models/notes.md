@@ -159,3 +159,25 @@ What I changed by hand:
 
 Outcome:
 A professional dark UI with no behavior changes.
+
+
+## Task 8: Responsive layout
+
+Prompt I gave Code0:
+Make the client UI fully responsive for phones (360px), tablets (768px) and desktops, using only CSS changes in client/src/App.css. Check the topbar, summary cards, form, filters, expense table (keep horizontal scroll inside its container), delete dialog and the edit form. No horizontal page scrolling at any width, tap targets at least 40px high on mobile, and don't change any .jsx logic. Show me the plan first.
+
+What Code0 did:
+Showed a plan first. It limited changes to client/src/App.css, and the only commands it could run were npm run build and npm run lint. After I approved it, it added responsive rules for the topbar, summary cards, form, filters, table scrolling and the delete dialog.
+
+What I checked myself:
+- Confirmed in the plan and in Source Control that only App.css changed.
+- Tested the page in Chrome DevTools device mode at phone, tablet and desktop widths.
+- Checked that the page doesn't scroll sideways and that the table scrolls only inside its own box.
+- Checked that the delete dialog fits on a small screen and that buttons are easy to tap.
+- Ran npm run build and npm run lint.
+
+What I changed by hand:
+- Hid the default scrollbar so it doesn't clash with the dark theme. The page still scrolls normally with the mouse wheel or touch.
+
+Outcome:
+The UI works on phone, tablet and desktop with no changes to component logic.

@@ -697,7 +697,9 @@
 
 @media (max-width: 600px) {
   .app-shell {
-    width: min(100% - 28px, 500px);
+    width: min(100%, 500px);
+    padding-right: 14px;
+    padding-left: 14px;
   }
 
   .topbar {
@@ -758,5 +760,165 @@
 
   .expense-table {
     min-width: 560px;
+  }
+}
+
+@media (max-width: 850px) {
+  .app-shell,
+  .workspace,
+  .activity-panel,
+  .form-panel {
+    min-width: 0;
+  }
+
+  .expense-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    overflow-x: clip;
+  }
+
+  .topbar {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: 17px;
+  }
+
+  .topbar-caption {
+    text-align: right;
+    letter-spacing: 0.8px;
+  }
+
+  .summary-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-card {
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .summary-card > strong {
+    font-size: clamp(22px, 7vw, 28px);
+    overflow-wrap: anywhere;
+  }
+
+  .workspace,
+  .expense-form,
+  .filter-bar {
+    min-width: 0;
+  }
+
+  .field input,
+  .field select,
+  .filter-field input,
+  .filter-field select {
+    min-height: 40px;
+  }
+
+  .button,
+  .text-button,
+  .icon-button {
+    min-height: 40px;
+  }
+
+  .text-button {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .icon-button {
+    padding: 8px;
+  }
+
+  .filter-field {
+    flex: 1 1 calc(50% - 9px);
+    min-width: 0;
+  }
+
+  .filter-actions {
+    min-height: 40px;
+  }
+
+  .activity-panel {
+    overflow: hidden;
+  }
+
+  .expense-table {
+    min-width: 560px;
+  }
+
+  .dialog-backdrop {
+    padding: 16px;
+  }
+
+  .confirm-dialog {
+    width: 100%;
+    max-width: 410px;
+    padding: 22px;
+  }
+
+  .dialog-actions .button {
+    min-width: 88px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .topbar-caption {
+    max-width: 42%;
+    font-size: 9px;
+  }
+
+  .summary-section {
+    gap: 8px;
+  }
+
+  .summary-card {
+    padding: 13px 12px;
+  }
+
+  .panel,
+  .activity-panel {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .filter-bar {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .filter-field {
+    flex-basis: calc(50% - 8px);
+  }
+
+  .filter-field input,
+  .filter-field select {
+    padding-right: 5px;
+    padding-left: 7px;
+    font-size: 10px;
+  }
+
+  .error-banner {
+    flex-wrap: wrap;
+  }
+
+  .confirm-dialog {
+    padding: 20px;
   }
 }

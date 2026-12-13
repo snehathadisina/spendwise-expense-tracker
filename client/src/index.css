@@ -58,3 +58,12 @@ a:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
